@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 </head>
-<body data-api="">
+<body data-api="" data-wa="905327605438">
 <a class="skip" href="#main">İçeriğe geç</a>
 
 <div class="corners" aria-hidden="true"><span></span><span></span></div>
@@ -347,7 +347,7 @@
       <div id="sorular">
         <h2 class="x h2s">Bilet almadan önce</h2>
         <div class="qa">
-          <details open><summary class="x">Ödeme nasıl yapılır?</summary><p>Kartla, PayTR’nin güvenli ödeme sayfasında. Kart bilgileriniz bize ulaşmaz.</p></details>
+          <details open><summary class="x">Nasıl sipariş veririm?</summary><p>Masanızı seçip “Ödemeye geç”e basın, bilgilerinizi yazın: seçiminiz ve bilgileriniz hazır bir mesajla WhatsApp’tan bize gelir, ödeme için sizinle iletişime geçeriz. Sağ alttaki WhatsApp düğmesiyle de doğrudan yazabilirsiniz.</p></details>
           <details><summary class="x">Biletim nasıl gelir?</summary><p>Ödeme onaylanınca e-postanıza gelir; kapıda kodunu gösterirsiniz.</p></details>
           <details><summary class="x">Masa bileti kaç kişiyi kapsar?</summary><p>Masanın tamamını; masadaki herkes aynı biletle girer.</p></details>
           <details><summary class="x">İade var mı?</summary><p>Tarihi belli bir etkinlik olduğu için cayma hakkı yoktur. Etkinlik iptal edilirse ödeme iade edilir. <a href="iptal-iade.html">Koşullar</a></p></details>
@@ -371,9 +371,15 @@
       <li><a href="gizlilik.html">Gizlilik ve çerezler</a></li>
       <li><a href="iletisim.html">İletişim ve satıcı bilgileri</a></li>
     </ul>
+    <p class="foot__wa">WhatsApp sipariş hattı: <a href="https://wa.me/905327605438" target="_blank" rel="noopener">0532 760 54 38</a></p>
     <p class="foot__legal">ASA Organizasyon. Kart ödemeleri PayTR altyapısıyla alınır; kart bilgileri bu siteye kaydedilmez.</p>
   </div>
 </footer>
+
+<a class="wa-fab" href="https://wa.me/905327605438?text=Merhaba%2C%20Uluslararas%C4%B1%20Boks%20Gala%20Gecesi%20(6%20Ocak%202027%2C%20JW%20Marriott%20Ankara)%20i%C3%A7in%20bilet%20sipari%C5%9Fi%20vermek%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp ile sipariş ver, 0532 760 54 38">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1.2-1.4-1.8-1-1 .8a4 4 0 0 1-2.3-2.3l.8-1-1-1.8z"/></svg>
+  <span>WhatsApp sipariş</span>
+</a>
 
 <div class="mbar" id="mbar" hidden>
   <p class="mbar__what"><span id="mbar-t"></span><span id="mbar-p"></span></p>
@@ -394,7 +400,7 @@
     <label class="check"><input type="checkbox" name="onay" required><span><a href="on-bilgilendirme.html" target="_blank" rel="noopener">Ön bilgilendirme formunu</a> ve <a href="mesafeli-satis-sozlesmesi.html" target="_blank" rel="noopener">mesafeli satış sözleşmesini</a> okudum, onaylıyorum.</span></label>
     <label class="check"><input type="checkbox" name="kvkk" required><span><a href="kvkk.html" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum.</span></label>
     <p class="help" id="pay-help" aria-live="polite"></p>
-    <button class="btn btn--red btn--wide" type="submit">Kart ödemesine geç</button>
+    <button class="btn btn--red btn--wide" type="submit" id="pay-go">Kart ödemesine geç</button>
   </form>
   <div class="payframe" id="pay-frame" hidden></div>
 </dialog>

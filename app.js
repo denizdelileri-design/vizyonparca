@@ -9,6 +9,7 @@
   const MAXQ = 10;
   const KDV = Number(DATA.kdv) || 0;
   const brut = (n) => Math.round(n * (100 + KDV)) / 100;
+  const WA = (document.body.dataset.wa || '').replace(/\D/g, '');
 
   /* seçim */
   const plan = $('.plan');
@@ -139,6 +140,24 @@
 
   /* ödeme penceresi */
   const dlg = $('#checkout'), form = $('#pay-form'), help = $('#pay-help'), frame = $('#pay-frame');
+  /* PayTR bağlanana kadar sipariş WhatsApp'tan gider */
+  if (!API && WA) { $('#pay-go').textContent = 'WhatsApp ile siparişi gönder'; $('#dlg-title').textContent = 'Sipariş bilgileri'; }
+  const siparisMesaji = (fd) => {
+    const c = CAT[sel.kat];
+    const net = sel.tur === 'masa' ? c.fiyat : c.fiyat * sel.adet;
+    const secim = sel.tur === 'masa' ? `Masa ${sel.id}, ${c.ad} (${c.kisi} kişilik masa)` : `${c.ad}, ${sel.adet} kişi`;
+    return [
+      'Merhaba, Uluslararası Boks Gala Gecesi (6 Ocak 2027, JW Marriott Ankara) için bilet siparişi vermek istiyorum.',
+      '',
+      `Seçim: ${secim}`,
+      `Tutar: ${tl(net)} + %${KDV} KDV = ${tl(brut(net))}`,
+      '',
+      `Ad soyad: ${fd.get('ad').trim()}`,
+      `Telefon: ${fd.get('tel').trim()}`,
+      `E-posta: ${fd.get('email').trim()}`,
+      `Fatura adresi: ${fd.get('adres').trim()}`,
+    ].join('\n');
+  };
   $('#buy').addEventListener('submit', (e) => {
     e.preventDefault();
     if (!sel) {
@@ -169,7 +188,14 @@
       first.focus(); return;
     }
     help.removeAttribute('data-tone');
-    if (!API) { help.textContent = 'Ödeme henüz bağlı değil: hiçbir şey gönderilmedi. PayTR hesabı açılınca bu adım kart ödeme sayfasını açacak.'; return; }
+    if (!API) {
+      if (!WA) { help.textContent = 'Ödeme henüz bağlı değil: hiçbir şey gönderilmedi. PayTR hesabı açılınca bu adım kart ödeme sayfasını açacak.'; return; }
+      const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(siparisMesaji(new FormData(form)));
+      const w = window.open(url, '_blank');
+      if (w) w.opener = null; else location.href = url;
+      help.textContent = 'WhatsApp açıldı. Hazır mesajı gönderdiğinizde siparişiniz bize ulaşır; ödeme için sizinle iletişime geçeceğiz.';
+      return;
+    }
     const btn = form.querySelector('button[type="submit"]');
     btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
     const fd = new FormData(form);
