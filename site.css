@@ -7,7 +7,8 @@
 
 /* type */
 .x { font-family: var(--font-display); font-stretch: 125%; font-weight: 900; text-transform: uppercase; letter-spacing: var(--tracking-display); }
-h1.x { max-width: none; font-size: clamp(1.75rem, 7.6vw, 6.9rem); line-height: 0.92; text-wrap: initial; overflow-wrap: normal; }
+h1.x { max-width: none; font-size: clamp(2.5rem, 5.4vw, 5rem); line-height: 0.95; text-wrap: initial; overflow-wrap: normal; }
+h1.x .l { display: block; }
 h2.x { max-width: none; font-size: var(--text-section); line-height: 0.95; }
 h2.h2s { font-size: clamp(1.875rem, 3.6vw, 3.25rem); margin-bottom: var(--space-lg); }
 h3.x { font-size: var(--text-lg); line-height: 1.1; max-width: none; }
@@ -116,7 +117,8 @@ a:hover { color: var(--color-ink); }
 .area--ring::before { top: 3px; left: 3px; background: var(--color-red); }
 .area--ring::after { bottom: 3px; right: 3px; background: var(--color-blue); }
 .area--hakem { border: 1px solid var(--color-rule); color: var(--color-muted); font-size: 0.6875rem; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
-button.area { border: 1px solid var(--color-ink); border-radius: 0; background: #ECECE7; color: var(--color-ink); font-family: var(--font-body); font-size: 0.6875rem; font-weight: 700; overflow-wrap: anywhere; cursor: pointer; }
+button.area { border: 1px solid var(--color-ink); border-radius: 0; background: #ECECE7; color: var(--color-ink); font-family: var(--font-body); font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+.area--bistro { writing-mode: vertical-rl; transform: rotate(180deg); flex-direction: row; white-space: nowrap; }
 button.area:hover { outline: 2px solid var(--color-ink); outline-offset: 1px; }
 button.area:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 1px; }
 .plan[data-show] .t, .plan[data-show] button.area { opacity: 0.2; }
@@ -225,8 +227,16 @@ button.area:focus-visible { outline: 3px solid var(--color-blue); outline-offset
 .payframe { min-height: 600px; }
 .payframe iframe { width: 100%; min-height: 600px; border: 0; }
 
+/* narrow desktop: plan gets the full width, the buy box sits under it */
+@media (max-width: 75rem) {
+  .shop { grid-template-columns: minmax(0, 1fr); }
+  .buy { position: static; }
+}
+
 /* tablet and phone */
 @media (max-width: 60rem) {
+  h1.x { font-size: clamp(1.75rem, 8vw, 4.5rem); line-height: 0.92; }
+  h1.x .l { display: inline; }
   .top__links { display: none; }
   .tape { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .karne { grid-column: 1 / -1; order: -1; border-bottom: var(--rule-frame) solid var(--color-ink); }
