@@ -7,7 +7,7 @@
 <title>Ödeme sonucu, Boks Gala Gecesi</title>
 <meta name="description" content="Bilet ödemenizin sonucu.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Six+Caps&amp;family=Bevan&amp;family=Archivo+Narrow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sayfa.css">
 </head>
 <body>
@@ -23,11 +23,11 @@
   var deneme = 0;
   function sor() {
     if (!/^BG[a-f0-9]{24}$/.test(oid)) { baslik.textContent = 'Sipariş numarası okunamadı'; durum.textContent = 'E-postanızı kontrol edin; ödeme onaylandıysa e-biletiniz oraya gelir.'; return; }
-    fetch('api/siparis-durum.php?oid=' + encodeURIComponent(oid), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    fetch('../api/siparis-durum.php?oid=' + encodeURIComponent(oid), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
       if (d.durum === 'odendi') {
         baslik.textContent = 'Biletiniz onaylandı';
         durum.textContent = d.tanim + ', ' + d.toplam + ' (KDV dahil). E-biletiniz e-postanıza da gönderildi.';
-        var a = document.createElement('a'); a.className = 'btn'; a.href = d.bilet; a.textContent = 'E-bileti aç'; ayrinti.appendChild(a);
+        var a = document.createElement('a'); a.className = 'btn'; a.href = '../' + d.bilet; a.textContent = 'E-bileti aç'; ayrinti.appendChild(a);
       } else if (d.durum === 'catisma') {
         baslik.textContent = 'Ödemeniz alındı, yeriniz değişecek'; durum.textContent = 'Ödemeniz onaylanmadan önce seçtiğiniz yer başka bir alıcıya geçti. Ekibimiz sizi arayıp aynı kategoride yer ya da tam iade önerecek.';
       } else if (d.durum === 'beklemede' && deneme < 20) {

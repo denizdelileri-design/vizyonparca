@@ -10,23 +10,6 @@
   const KDV = Number(DATA.kdv) || 0;
   const brut = (n) => Math.round(n * (100 + KDV)) / 100;
 
-  /* Six Caps satırlarını kolonlarına sığdır: yazılar yüklenince bir kez. */
-  const fitAll = () => {
-    $$('.fit').forEach((el) => {
-      const box = el.closest('.fitbox') || el.parentElement;
-      el.style.setProperty('--fit', 10);
-      const rg = document.createRange(); rg.selectNodeContents(el);
-      const w = rg.getBoundingClientRect().width;
-      const cs = getComputedStyle(box);
-      const cw = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      if (!w || !cw) return;
-      el.style.setProperty('--fit', ((10 * cw) / w * 0.995).toFixed(3));
-    });
-  };
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAll);
-  if (document.fonts) document.fonts.addEventListener('loadingdone', fitAll);
-  window.addEventListener('load', fitAll);
-
   /* seçim */
   const plan = $('.plan');
   const buy = { title: $('#buy-title'), desc: $('#buy-desc'), price: $('#buy-price'), qty: $('#buy-qty'), input: $('#qty-input'), go: $('#buy-go'), help: $('#buy-help') };
@@ -117,11 +100,18 @@
   buy.qty.addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); if (b) setQty(sel.adet + Number(b.dataset.step)); });
   buy.input.addEventListener('change', () => setQty(Number(buy.input.value)));
 
-  /* "Planda göster" */
+  /* fiyat tablosundaki "Seç": kişi başı alanları hemen seçer, masalı kategorileri planda yakar */
   $$('[data-show]').forEach((b) => b.addEventListener('click', () => {
-    plan.dataset.show = b.dataset.show;
+    const k = b.dataset.show;
+    if (CAT[k].birim === 'kisi') { plan.removeAttribute('data-show'); sel = { tur: 'kisi', kat: k, adet: 1 }; render(); }
+    else {
+      sel = null; render();
+      pickKat.value = k; fillMasa(k); plan.dataset.show = k;
+      buy.title.textContent = CAT[k].ad;
+      buy.desc.textContent = 'Planda öne çıkan masalardan birine dokunun ya da masa numarasını listeden seçin.';
+    }
     const fig = $('#plan');
-    fig.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    fig.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     fig.focus({ preventScroll: true });
   }));
 
